@@ -1,0 +1,21 @@
+{
+  "id": 9,
+  "occurred_at": "2026-12-24 13:32:08.250989+03",
+  "type": "booking_updated",
+  "category": "data",
+  "user_id": 2,
+  "user_name": "Илья Смирнов",
+  "entity_type": "booking",
+  "entity_id": 7,
+  "description": "Правка заявки",
+  "details": {
+    "room_id": 1,
+    "new_status": "confirmed",
+    "old_status": "new",
+    "changed_fields": [
+      "status"
+    ]
+  },
+  "ip": "127.0.0.1",
+  "request_id": "e8c8fc1c2b35a159"
+}

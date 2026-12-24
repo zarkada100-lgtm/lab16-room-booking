@@ -1,0 +1,9 @@
+PHP 8.3.20 (cli) (built: Apr  8 2025 20:37:33) (NTS Visual C++ 2019 x64)
+     current_database     |                           version                           
+--------------------------+-------------------------------------------------------------
+ room_booking_lab16_clean | PostgreSQL 16.11, compiled by Visual C++ build 1944, 64-bit
+(1 row)
+
+PONG
+redis_version:7.4.2
+OpenSearch 2.17.1

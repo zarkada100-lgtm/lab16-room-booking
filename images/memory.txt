@@ -1,0 +1,1 @@
+[Thu Dec 24 13:24:08 2026] 127.0.0.1:58773 [200]: GET /api/rooms/1/bookings - Allowed memory size of 134217728 bytes exhausted (tried to allocate 16781312 bytes)

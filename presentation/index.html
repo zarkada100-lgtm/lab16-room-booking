@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Бронирование помещений | Лабораторная №16</title>
+<style>
+body{font:20px/1.45 system-ui;color:#15364b;background:#f5f8fc;margin:0 auto;width:min(92%,1120px)}
+h1,h2{color:#116c74;line-height:1.15}section{min-height:90vh;padding:4vh 0;break-after:page}
+img{display:block;max-height:68vh;max-width:100%;margin:auto;border:1px solid #ccdae1}
+a{color:#116c74}td,th{padding:.5em 1em;text-align:left;border-bottom:1px solid #bbb}
+@media print{section{min-height:0}img{max-height:65vh}}
+</style>
+</head>
+<body>
+<section>
+<h1>Система бронирования помещений</h1>
+<p>Лабораторная №16. Настя Стифеева, ИТД-31. Вариант 19.</p>
+<p>Организатор выбирает свободное время и отправляет заявку. Администратор проверяет её и подтверждает.</p>
+<img src="../images/architecture.png" alt="Схема системы">
+</section>
+<section>
+<h2>Запуск</h2>
+<p>Проверила 12 таблиц, вход, кеш, воркер, журнал, поиск и помощника.</p>
+<img src="../images/smoke.png" alt="Результаты smoke">
+</section>
+<section>
+<h2>Встреча клуба Клевер</h2>
+<p>Анна забронировала переговорную. Илья подтвердил заявку. Вера получила уведомление.</p>
+<img src="../images/client.png" alt="Подтверждённая заявка">
+</section>
+<section>
+<h2>Поиск и резюме</h2>
+<p>Воркер обновил индекс. Помощник в режиме mock показал название, статус и время.</p>
+<img src="../images/search-ai.png" alt="Поиск и ответ помощника">
+</section>
+<section>
+<h2>Что будет без Redis</h2>
+<p>Вход и изменение заявки работают. Уведомление не ставится в очередь, отчёт возвращает 503.</p>
+<img src="../images/fault.png" alt="Проверка с недоступным Redis">
+</section>
+<section>
+<h2>Что изменила</h2>
+<p>Проверила на 500 006 заявках. Добавила страницы, индексы и объединила запросы при проверке токена.</p>
+<table>
+<tr><th>Измерение</th><th>До</th><th>После</th></tr>
+<tr><td>Размер списка заявок</td><td>37 759 652 байта</td><td>11 004 байта</td></tr>
+<tr><td>Среднее время списка</td><td>521 мс</td><td>80,6 мс</td></tr>
+<tr><td>SQL при проверке токена</td><td>2</td><td>1</td></tr>
+<tr><td>Поиск по названию в PostgreSQL</td><td>188,657 мс</td><td>1,460 мс</td></tr>
+</table>
+<p>При 200 одновременных запросах все ответы успешны, p95 составил 3,33 секунды.</p>
+</section>
+<section>
+<h2>Результаты тестов</h2>
+<p>Проверила на локальных службах с OpenSearch. Сверила настройки Grafana и запросы пяти панелей со схемой ClickHouse.</p>
+<img src="../images/tests.png" alt="Итог run-all">
+<p><a href="../docs/demo.md">План демонстрации</a></p>
+</section>
+</body>
+</html>
